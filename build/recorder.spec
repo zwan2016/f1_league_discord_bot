@@ -21,6 +21,8 @@ a = Analysis(
         "udp_capture",
         "udp_capture.capture",
         "udp_capture.recorder",
+        "udp_capture.packets",
+        "udp_capture.vendor.packets2026",
         "f1",
         "f1.packets",
     ],

@@ -10,3 +10,6 @@ venv/
 .venv/
 config/discord_token
 config/roles
+
+# Local development scratch files
+work/

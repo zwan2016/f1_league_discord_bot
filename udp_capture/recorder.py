@@ -18,12 +18,15 @@ TRACK_NAMES = {
     23: "Texas Short", 24: "Suzuka Short", 25: "Hanoi", 26: "Zandvoort",
     27: "Imola", 28: "Portimão", 29: "Jeddah", 30: "Miami",
     31: "Las Vegas", 32: "Losail",
+    39: "Silverstone (Reverse)", 40: "Austria (Reverse)",
+    41: "Zandvoort (Reverse)", 42: "Madrid",
 }
 
 SESSION_TYPES = {
     0: "Unknown", 1: "P1", 2: "P2", 3: "P3", 4: "Short P",
     5: "Q1", 6: "Q2", 7: "Q3", 8: "Short Q", 9: "OSQ",
-    10: "R", 11: "R2", 12: "R3", 13: "Time Trial",
+    10: "SQ1", 11: "SQ2", 12: "SQ3", 13: "Short SQ", 14: "OSSQ",
+    15: "R", 16: "R2", 17: "R3", 18: "Time Trial",
 }
 
 RESULT_STATUS_NAMES = {

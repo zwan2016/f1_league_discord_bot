@@ -2,7 +2,7 @@
 Run on the recorder's machine during a race:
     python -m udp_capture.capture --db data/race.db
 
-Listens on UDP, parses F1 25 packets via f1-packets library,
+Listens on UDP, parses F1 25 / 2026 Season Pack packets,
 writes to SQLite, then zips the db for upload.
 """
 import argparse
@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from f1.packets import PacketHeader, resolve
+from .packets import PacketHeader, resolve
 
 from .recorder import Recorder
 
@@ -20,7 +20,7 @@ HANDLED_PACKET_IDS = {1, 2, 3, 4, 7, 8}
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="F1 25 UDP recorder")
+    p = argparse.ArgumentParser(description="F1 25 / 2026 Season Pack UDP recorder")
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=20777)
     p.add_argument("--db", default="data/race.db")

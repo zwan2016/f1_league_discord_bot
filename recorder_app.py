@@ -13,7 +13,7 @@ BANNER = r"""
  |  _| | | | |___/ /  ___) |  |  _ <  __/ (_| (_) | | | (_| |  __/ |
  |_|   |_| |_|  /____||____/   |_| \_\___|\___\___/|_|  \__,_|\___|_|
 
-  F1 25 Telemetry Recorder  |  github.com/zwan2016/f1_leagure_discord_bot
+  F1 25 / 2026 Season Pack Telemetry Recorder  |  github.com/zwan2016/f1_league_discord_bot
 """
 
 
@@ -59,7 +59,7 @@ def main() -> None:
     print("  In F1 25, go to:")
     print("    Settings → Telemetry Settings")
     print("    UDP Telemetry  : On")
-    print("    UDP Format     : 2025")
+    print("    UDP Format     : 2026 (Season Pack) or 2025 (base game / compatibility)")
     print("    UDP IP Address : 127.0.0.1  (same PC)  or your IP above (LAN)")
     print(f"    UDP Port       : {port}")
     print("    UDP Send Rate  : 20Hz  (recommended)")

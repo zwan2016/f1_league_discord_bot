@@ -1,6 +1,6 @@
 # F1 25 League Discord Bot
 
-Real-time telemetry capture for F1 25 + automatic post-race animated GIF generation.
+Telemetry recording for F1 25 and the 2026 Season Pack, with automatic post-race MP4 generation.
 
 ---
 
@@ -21,8 +21,8 @@ Real-time telemetry capture for F1 25 + automatic post-race animated GIF generat
 ### Option 2: Run with Python directly
 
 ```bash
-git clone https://github.com/zwan2016/f1_leagure_discord_bot.git
-cd f1_leagure_discord_bot
+git clone https://github.com/zwan2016/f1_league_discord_bot.git
+cd f1_league_discord_bot
 pip install -r requirements.txt
 python -m udp_capture.capture --db data/race.db
 ```
@@ -34,10 +34,32 @@ Go to `Settings → Telemetry Settings` and configure as follows:
 | Option | Value |
 |--------|-------|
 | UDP Telemetry | On |
-| UDP Format | 2025 |
+| UDP Format | 2026 for the Season Pack, or 2025 for the base game / compatibility output |
 | UDP IP Address | `127.0.0.1` (same PC as game) or recorder's LAN IP |
 | UDP Port | `20777` (default) or the port you entered at startup |
 | UDP Send Rate | 20Hz (recommended) |
+
+### 2026 Season Pack compatibility
+
+The recorder automatically selects the parser from the packet's `packet_format`
+(2025 or 2026), rather than `game_year`. Native 2026 supports up to 24 cars and
+16-bit driver/network/team IDs. Existing 2025 recordings remain supported.
+The animation recognizes the eleven 2026 teams (including Audi and Cadillac)
+under both native IDs 476–486 and compatibility IDs 220–230. Legacy Sauber
+remains Sauber; it is not globally renamed to Audi. Madrid / MADRING (track 42)
+uses the Spanish flag; reverse layouts 39–41 are also recognized.
+
+Both the **bot and recorder must be updated**. An existing downloaded exe does
+not acquire these changes until rebuilt and released. FFmpeg must be on PATH
+on the bot server. The Python dependency stays on `f1-packets` 2025; the 2026
+parser is bundled separately because both library releases occupy `f1.packets`.
+
+Parser reference: [f1-packets 2026.1.1](https://pypi.org/project/f1-packets/2026.1.1/).
+Protocol reference: [EA UDP specification](https://forums.ea.com/blog/f1-games-game-info-hub-en/ea-sports%E2%84%A2-f1%C2%AE25-udp-specification/12187347).
+
+Run regression tests with `python -m unittest discover -s tests -v`.
+Fixtures cover both wire formats and 24-car recording; an in-game DLC recording
+is still needed to validate behavior against the installed game patch.
 
 ---
 
@@ -51,22 +73,17 @@ Go to `Settings → Telemetry Settings` and configure as follows:
 │   └── recorder.spec            # PyInstaller build config
 ├── .github/workflows/
 │   └── build-recorder.yml       # GitHub Actions auto-build and release
-├── udp_capture/                 # Telemetry capture (stdlib only, no third-party deps)
-│   ├── capture.py               # UDP listener main loop, saves zip on Ctrl+C
+├── udp_capture/                 # Telemetry capture
+│   ├── capture.py               # UDP listener, saves zip on Ctrl+C
 │   ├── recorder.py              # SQLite writer, handles Flashback rewind
-│   └── packets/                 # F1 25 UDP packet parsers
-│       ├── header.py            # Common header (29 bytes)
-│       ├── session.py           # Packet ID 1: track, laps, session type
-│       ├── lap_data.py          # Packet ID 2: live position, lap time, pit status
-│       ├── event.py             # Packet ID 3: fastest lap, overtake, penalty, flashback
-│       ├── participants.py      # Packet ID 4: driver names, teams
-│       └── final_classification.py  # Packet ID 8: final results
+│   ├── packets.py               # Selects 2025 / 2026 parser by wire format
+│   └── vendor/                  # MIT-licensed f1-packets 2026.1.1 parser
 ├── bot/                         # Discord Bot
 │   ├── main.py                  # Bot entry point
-│   ├── cogs/race.py             # Receive file upload → parse → send embed + GIF
+│   ├── cogs/race.py             # Receive file upload → parse → send embed + MP4
 │   └── utils/db.py              # Async SQLite query utilities
 └── visualizer/
-    └── race_animation.py        # matplotlib animated GIF generator
+    └── race_animation.py        # Pillow renderer + FFmpeg MP4 encoder
 ```
 
 ### Build exe locally
@@ -109,8 +126,8 @@ sudo apt update && sudo apt install -y python3-pip python3-venv ffmpeg git
 **4. Clone and set up**
 
 ```bash
-git clone https://github.com/zwan2016/f1_leagure_discord_bot.git
-cd f1_leagure_discord_bot
+git clone https://github.com/zwan2016/f1_league_discord_bot.git
+cd f1_league_discord_bot
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -149,8 +166,8 @@ After=network.target
 
 [Service]
 User=ubuntu
-WorkingDirectory=/home/ubuntu/f1_leagure_discord_bot
-ExecStart=/home/ubuntu/f1_leagure_discord_bot/.venv/bin/python3 -m bot.main
+WorkingDirectory=/home/ubuntu/f1_league_discord_bot
+ExecStart=/home/ubuntu/f1_league_discord_bot/.venv/bin/python3 -m bot.main
 Restart=always
 RestartSec=10
 
@@ -175,7 +192,7 @@ sudo systemctl restart f1bot    # restart after git pull
 **Updating the bot**
 
 ```bash
-cd ~/f1_leagure_discord_bot && git pull && sudo systemctl restart f1bot
+cd ~/f1_league_discord_bot && git pull && sudo systemctl restart f1bot
 ```
 
 ---

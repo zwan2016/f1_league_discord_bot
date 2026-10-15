@@ -59,9 +59,29 @@ DEFAULT_COLOUR = (150, 150, 150)
 
 TEAM_NAMES: Dict[int, str] = {
     0: "Mercedes",    1: "Ferrari",   2: "Red Bull", 3: "Williams",
-    4: "Aston Martin",5: "Alpine",    6: "RB",       7: "Haas",
+    4: "Aston Martin",5: "Alpine",    6: "Racing Bulls",       7: "Haas",
     8: "McLaren",     9: "Kick Sauber",
 }
+
+# DLC teams have distinct IDs; never rename legacy Sauber ID 9 to Audi.
+# 2025-format compatibility output: 220..230; native 2026: 476..486.
+_2026_TEAMS = [
+    ("Mercedes", TEAM_COLOURS[0]),
+    ("Ferrari", TEAM_COLOURS[1]),
+    ("Red Bull", TEAM_COLOURS[2]),
+    ("Williams", TEAM_COLOURS[3]),
+    ("Aston Martin", TEAM_COLOURS[4]),
+    ("Alpine", TEAM_COLOURS[5]),
+    ("Racing Bulls", TEAM_COLOURS[6]),
+    ("Haas", TEAM_COLOURS[7]),
+    ("McLaren", TEAM_COLOURS[8]),
+    ("Audi", (245, 55, 55)),
+    ("Cadillac", (205, 205, 220)),
+]
+for _base in (220, 476):
+    for _offset, (_name, _colour) in enumerate(_2026_TEAMS):
+        TEAM_NAMES[_base + _offset] = _name
+        TEAM_COLOURS[_base + _offset] = _colour
 
 # ── canvas ───────────────────────────────────────────────────────────────────
 
@@ -148,6 +168,10 @@ TRACK_FLAGS: Dict[int, str] = {
     30: "us",   # Miami
     31: "us",   # Las Vegas
     32: "qa",   # Losail (Qatar)
+    39: "gb",   # Silverstone (Reverse)
+    40: "at",   # Austria (Reverse)
+    41: "nl",   # Zandvoort (Reverse)
+    42: "es",   # Madrid (MADRING)
 }
 
 _FLAGS_DIR = Path(__file__).parent / "flags"
@@ -163,6 +187,7 @@ _TRACK_NAME_FLAGS: Dict[str, str] = {
     "mexico": "mx", "baku": "az", "azerbaijan": "az", "zandvoort": "nl",
     "imola": "it", "portim": "pt", "jeddah": "sa", "miami": "us",
     "las vegas": "us", "losail": "qa", "qatar": "qa", "hanoi": "vn",
+    "madrid": "es", "madring": "es",
 }
 
 
